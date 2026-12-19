@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { assetUrl } from "@/lib/utils";
+import { assetUrl, cn } from "@/lib/utils";
 import { pathFor } from "@/lib/basePath";
 import { Button } from "@/components/ui/button";
 import {
@@ -7,10 +7,16 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
+  DialogTrigger,
 } from "@/components/ui/dialog";
 import { Instagram, Linkedin, Youtube, Music, Users } from "lucide-react";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
+
+// Shared styles for the hero call-to-action buttons: bold 15–16px label for legibility,
+// and a white focus ring with a dark gap so keyboard focus shows on the orange button and over the photo.
+const ctaBase =
+  "h-auto rounded-none border px-8 py-4 font-mono text-[15px] md:text-base font-bold uppercase tracking-widest text-white transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black";
 
 export default function Home() {
   const [, setLocation] = useLocation();
@@ -32,6 +38,9 @@ export default function Home() {
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-background text-foreground">
+      {/* The Book dialog wraps the page so its trigger (the Book button) can live in the hero.
+          Using DialogTrigger gives aria-haspopup/aria-expanded and returns focus to Book on close. */}
+      <Dialog open={isBookModalOpen} onOpenChange={setIsBookModalOpen}>
       {/* Hero Background Image */}
       <div className="absolute inset-0 z-0">
         {/* Overlays for text readability: an overall dim, plus darker scrims behind the title (top) and buttons (bottom) */}
@@ -75,21 +84,18 @@ export default function Home() {
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
             className="flex flex-col items-center gap-4 md:flex-row md:items-start"
           >
-            <Button 
-              size="lg" 
-              onClick={() => setIsBookModalOpen(true)}
-              className="h-auto rounded-none border border-[#BB5A25] bg-[#BB5A25] px-8 py-4 font-mono text-sm uppercase tracking-widest text-white transition-all hover:bg-[#BB5A25]/90 hover:border-[#BB5A25]/90"
-            >
-              Book
-            </Button>
-            <Link href={pathFor("/releases")}>
+            <DialogTrigger asChild>
               <Button 
                 size="lg" 
-                className="h-auto rounded-none border border-white/30 bg-[#1a1a1a]/70 px-8 py-4 font-mono text-sm uppercase tracking-widest text-white backdrop-blur-sm transition-all hover:bg-white hover:text-black hover:border-white"
+                className={cn(ctaBase, "border-[#BB5A25] bg-[#BB5A25] hover:bg-[#A34E20] hover:border-[#A34E20]")}
               >
-                Listen Now
+                Book<span className="sr-only"> Gene for lessons or a collaboration</span>
               </Button>
-            </Link>
+            </DialogTrigger>
+            {/* A single link styled as a button (not a <button> nested in an <a>) */}
+            <Button asChild size="lg" className={cn(ctaBase, "border-white/60 bg-[#1a1a1a]/70 backdrop-blur-sm hover:bg-white hover:text-black hover:border-white")}>
+              <Link href={pathFor("/releases")}>Listen Now</Link>
+            </Button>
           </motion.div>
 
           {/* Footer Socials */}
@@ -132,7 +138,6 @@ export default function Home() {
       </div>
 
       {/* Book Modal */}
-      <Dialog open={isBookModalOpen} onOpenChange={setIsBookModalOpen}>
         <DialogContent className="bg-[#fdfbf7] border border-[#1a1a1a]/10 text-[#1a1a1a] max-w-md">
           <DialogHeader className="text-center space-y-2">
             <DialogTitle className="font-display font-normal text-3xl text-[#1a1a1a] uppercase">

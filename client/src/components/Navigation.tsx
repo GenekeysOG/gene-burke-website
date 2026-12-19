@@ -39,6 +39,9 @@ export default function Navigation() {
         {/* Identity Line - Only visible on non-home pages */}
         <Link
           href={pathFor("/")}
+          // Hidden on the home page (the hero shows the name), so keep it out of the keyboard and screen reader path there
+          tabIndex={isHomePage ? -1 : undefined}
+          aria-hidden={isHomePage || undefined}
           className={cn(
             "text-2xl font-display hover:opacity-70 transition-opacity uppercase",
             isHomePage ? "opacity-0 pointer-events-none" : "opacity-100"
