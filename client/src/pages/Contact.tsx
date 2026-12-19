@@ -79,8 +79,8 @@ export default function Contact() {
         >
           {/* Header */}
           <div className="space-y-6">
-            <h1 className="font-serif text-5xl md:text-7xl font-light tracking-tight text-white">
-              Get in <span className="text-accent italic">Touch</span>
+            <h1 className="font-display text-5xl md:text-7xl text-white uppercase">
+              Get in <span className="text-accent">Touch</span>
             </h1>
             <p className="font-sans text-xl font-light text-muted-foreground max-w-2xl">
               For collaborations, music education inquiries, or ongoing connection.
@@ -164,7 +164,7 @@ export default function Contact() {
           <div className="pt-16 border-t border-white/10">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-end">
               <div className="space-y-4">
-                <h3 className="font-serif text-2xl text-white">Join the List</h3>
+                <h3 className="font-display text-2xl text-white uppercase">Join the List</h3>
                 <p className="font-sans text-muted-foreground">
                   Occasional updates on music, projects, and teaching. No spam, ever.
                 </p>
@@ -226,7 +226,7 @@ export default function Contact() {
             <div className="mx-auto">
               <CheckCircle className="w-16 h-16 text-accent" />
             </div>
-            <DialogTitle className="font-serif text-3xl font-light">
+            <DialogTitle className="font-display font-normal text-3xl uppercase">
               Message Sent
             </DialogTitle>
             <DialogDescription className="text-muted-foreground text-base">

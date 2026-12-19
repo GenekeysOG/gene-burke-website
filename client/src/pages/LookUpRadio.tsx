@@ -26,9 +26,9 @@ export default function LookUpRadio() {
           transition={{ duration: 0.6 }}
           className="max-w-4xl"
         >
-          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl mb-6 uppercase">
             From Airwaves to Outreach:{" "}
-            <span className="italic text-accent">The Legacy of Look Up Radio</span>
+            <span className="text-accent">The Legacy of Look Up Radio</span>
           </h1>
           <p className="text-xl text-muted-foreground leading-relaxed">
             A digital sanctuary for Christian listeners across denominational, racial, and cultural lines.
@@ -80,8 +80,8 @@ export default function LookUpRadio() {
             transition={{ duration: 0.6 }}
             className="mb-16"
           >
-            <h2 className="font-display text-2xl md:text-3xl font-bold mb-6">
-              A Foundation of <span className="italic text-accent">Faith and Values</span>
+            <h2 className="font-display text-2xl md:text-3xl mb-6 uppercase">
+              A Foundation of <span className="text-accent">Faith and Values</span>
             </h2>
             <p className="text-lg leading-relaxed text-foreground/90 mb-6">
               At its core, Look Up Radio operated under the C.I.T.E. values system:
@@ -109,13 +109,13 @@ export default function LookUpRadio() {
             </p>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-card/50 border border-border rounded-lg p-6">
-                <h3 className="font-display text-xl font-semibold mb-2 text-accent">In-Reach</h3>
+                <h3 className="font-display text-xl mb-2 text-accent uppercase">In-Reach</h3>
                 <p className="text-foreground/80">
                   Strengthening the Church by amplifying diverse ministry voices, teaching, and worship expressions.
                 </p>
               </div>
               <div className="bg-card/50 border border-border rounded-lg p-6">
-                <h3 className="font-display text-xl font-semibold mb-2 text-accent">Outreach</h3>
+                <h3 className="font-display text-xl mb-2 text-accent uppercase">Outreach</h3>
                 <p className="text-foreground/80">
                   Extending Christian witness into the public square through advocacy, education, and community engagement.
                 </p>
@@ -131,8 +131,8 @@ export default function LookUpRadio() {
             transition={{ duration: 0.6 }}
             className="mb-16"
           >
-            <h2 className="font-display text-2xl md:text-3xl font-bold mb-6">
-              Programming, Voices, and <span className="italic text-accent">Cultural Reach</span>
+            <h2 className="font-display text-2xl md:text-3xl mb-6 uppercase">
+              Programming, Voices, and <span className="text-accent">Cultural Reach</span>
             </h2>
             <p className="text-lg leading-relaxed text-foreground/90 mb-6">
               Look Up Radio's programming reflected the breadth of Christian life. Musically, the station featured Traditional Gospel, Urban Contemporary Gospel, Christian Contemporary Music, Praise & Worship, and Christian Hip-Hop, while making a deliberate commitment to local and underground artists. LUR invested significant effort in procuring, vetting, and airing independent music—often serving as a first point of consistent exposure for emerging artists.
@@ -142,19 +142,19 @@ export default function LookUpRadio() {
             </p>
             <div className="space-y-4 mb-6">
               <div className="border-l-2 border-accent pl-6">
-                <h4 className="font-semibold text-lg">The Gene Keys Morning Show</h4>
+                <h4 className="text-lg">The Gene Keys Morning Show</h4>
                 <p className="text-foreground/70">A weekday anchor blending music, faith, cultural commentary, humor, and lived experience.</p>
               </div>
               <div className="border-l-2 border-accent pl-6">
-                <h4 className="font-semibold text-lg">#ThoseBaxters</h4>
+                <h4 className="text-lg">#ThoseBaxters</h4>
                 <p className="text-foreground/70">Featured music and interviews from Christian independent artists, as well as honest conversations centered on relationships, marriage, and family life.</p>
               </div>
               <div className="border-l-2 border-accent pl-6">
-                <h4 className="font-semibold text-lg">Choir Storm w/ Zak Williams</h4>
+                <h4 className="text-lg">Choir Storm w/ Zak Williams</h4>
                 <p className="text-foreground/70">Featured choir music from various artists from around the country.</p>
               </div>
               <div className="border-l-2 border-accent pl-6">
-                <h4 className="font-semibold text-lg">Word Weekends</h4>
+                <h4 className="text-lg">Word Weekends</h4>
                 <p className="text-foreground/70">Sermon and teaching broadcasts featuring local pastors and ministries, extending the pulpit to a global audience.</p>
               </div>
             </div>
@@ -186,8 +186,8 @@ export default function LookUpRadio() {
             transition={{ duration: 0.6 }}
             className="mb-16"
           >
-            <h2 className="font-display text-2xl md:text-3xl font-bold mb-6">
-              Faith, Justice, and <span className="italic text-accent">Public Witness</span>
+            <h2 className="font-display text-2xl md:text-3xl mb-6 uppercase">
+              Faith, Justice, and <span className="text-accent">Public Witness</span>
             </h2>
             <p className="text-lg leading-relaxed text-foreground/90 mb-6">
               As national conversations around race, policing, and justice intensified, Look Up Radio made a conscious decision not to remain silent.
@@ -211,8 +211,8 @@ export default function LookUpRadio() {
             transition={{ duration: 0.6 }}
             className="mb-16"
           >
-            <h2 className="font-display text-2xl md:text-3xl font-bold mb-6">
-              Partnerships and <span className="italic text-accent">Public Engagement</span>
+            <h2 className="font-display text-2xl md:text-3xl mb-6 uppercase">
+              Partnerships and <span className="text-accent">Public Engagement</span>
             </h2>
             <p className="text-lg leading-relaxed text-foreground/90 mb-6">
               Look Up Radio extended its reach through strategic partnerships across faith, sports, arts, and civic life. These collaborations included:
@@ -246,8 +246,8 @@ export default function LookUpRadio() {
             transition={{ duration: 0.6 }}
             className="mb-16"
           >
-            <h2 className="font-display text-2xl md:text-3xl font-bold mb-6">
-              Concerts, Artists, and <span className="italic text-accent">Live Impact</span>
+            <h2 className="font-display text-2xl md:text-3xl mb-6 uppercase">
+              Concerts, Artists, and <span className="text-accent">Live Impact</span>
             </h2>
             <p className="text-lg leading-relaxed text-foreground/90 mb-6">
               Look Up Radio also played a visible role in Philadelphia's live gospel and worship ecosystem. In partnership with local promoters, the station co-sponsored several concerts that brought nationally recognized artists to local venues, including:
@@ -281,8 +281,8 @@ export default function LookUpRadio() {
             transition={{ duration: 0.6 }}
             className="mb-16"
           >
-            <h2 className="font-display text-2xl md:text-3xl font-bold mb-6">
-              Leadership and <span className="italic text-accent">Recognition</span>
+            <h2 className="font-display text-2xl md:text-3xl mb-6 uppercase">
+              Leadership and <span className="text-accent">Recognition</span>
             </h2>
             <p className="text-lg leading-relaxed text-foreground/90 mb-6">
               Look Up Radio was led by Gene "Keys" Burke, serving as CEO and Program Director. His leadership emphasized musical integrity, theological openness, and civic responsibility. Marketing, branding, product, and development were led by Fatima Burke, whose work expanded the station's reach and visibility.
@@ -323,8 +323,8 @@ export default function LookUpRadio() {
             transition={{ duration: 0.6 }}
             className="mb-16"
           >
-            <h2 className="font-display text-2xl md:text-3xl font-bold mb-6">
-              A Digital Pioneer with an <span className="italic text-accent">Enduring Legacy</span>
+            <h2 className="font-display text-2xl md:text-3xl mb-6 uppercase">
+              A Digital Pioneer with an <span className="text-accent">Enduring Legacy</span>
             </h2>
             <p className="text-lg leading-relaxed text-foreground/90 mb-6">
               Before streaming became dominant, Look Up Radio invested heavily in accessibility—broadcasting through a custom web player and mobile apps for Android, iPhone, and Blackberry. Notably, Look Up Radio was the <strong>first Internet Gospel radio station to integrate with smart-device platforms such as Google Home and Roku TV</strong>, extending faith-based programming into living rooms and hands-free home environments well ahead of industry norms.

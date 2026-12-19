@@ -30,33 +30,44 @@ export default function Navigation() {
 
   return (
     <nav className={cn(
-      "fixed top-0 left-0 right-0 z-50 py-4 transition-all duration-300",
+      "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
       hideHomeLinkPages
-        ? "text-white mix-blend-difference"
-        : "text-white bg-background/90 backdrop-blur-sm"
+        ? "text-white px-4 pt-4 md:px-10 md:pt-10" // aligns with the hero's p-6 / md:p-12 content edge
+        : "py-4 text-white bg-background/90 backdrop-blur-sm"
     )}>
-      <div className="container flex items-center justify-between">
+      <div className={cn("flex items-center justify-between", !isHomePage && "container")}>
         {/* Identity Line - Only visible on non-home pages */}
         <Link
           href={pathFor("/")}
           className={cn(
-            "text-lg font-serif tracking-tight hover:opacity-70 transition-opacity",
+            "text-2xl font-display hover:opacity-70 transition-opacity uppercase",
             isHomePage ? "opacity-0 pointer-events-none" : "opacity-100"
           )}
         >
-          Gene <span className="italic text-accent">Burke</span>
+          Gene <span className="text-accent">Burke</span>
         </Link>
 
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="hover:bg-transparent focus:ring-0"
-            >
-              <Menu className="h-8 w-8 stroke-[1.5]" />
-              <span className="sr-only">Open menu</span>
-            </Button>
+            {isHomePage ? (
+              <Button
+                variant="ghost"
+                className="h-14 gap-3 rounded-none px-2 md:h-16 text-white hover:bg-white/10 hover:text-white [filter:drop-shadow(0_1px_6px_rgba(0,0,0,0.7))]"
+              >
+                <span className="hidden font-mono text-lg font-bold uppercase tracking-widest md:inline">Menu</span>
+                <Menu className="size-10 stroke-[2] md:size-12" aria-hidden="true" />
+                <span className="sr-only md:hidden">Open menu</span>
+              </Button>
+            ) : (
+              <Button
+                variant="ghost"
+                size="icon"
+                className="size-12 hover:bg-transparent focus:ring-0"
+              >
+                <Menu className="size-8 stroke-[1.5]" aria-hidden="true" />
+                <span className="sr-only">Open menu</span>
+              </Button>
+            )}
           </SheetTrigger>
           <SheetContent side="right" className="w-full sm:w-[400px] bg-background border-l border-border/10 p-0">
             <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
@@ -67,8 +78,8 @@ export default function Navigation() {
                     <Link 
                       href={pathFor(item.path)}
                       className={cn(
-                        "block text-4xl md:text-5xl font-serif font-light tracking-tight transition-colors hover:text-accent",
-                        location === item.path ? "text-accent italic" : "text-foreground"
+                        "block text-4xl md:text-5xl font-display transition-colors hover:text-accent uppercase",
+                        location === item.path ? "text-accent" : "text-foreground"
                       )}
                     >
                       {item.name}

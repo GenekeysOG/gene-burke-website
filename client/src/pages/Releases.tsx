@@ -129,9 +129,9 @@ export default function Releases() {
         <motion.h1 
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="font-serif text-5xl md:text-7xl font-light tracking-tight text-white mb-16 md:mb-24"
+          className="font-display text-5xl md:text-7xl text-white mb-16 md:mb-24 uppercase"
         >
-          Selected <span className="text-accent italic">Works</span>
+          Selected <span className="text-accent">Works</span>
         </motion.h1>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16 md:gap-y-24">
@@ -182,7 +182,7 @@ export default function Releases() {
               <div className="space-y-2">
                 <div className="flex items-baseline justify-between border-b border-white/10 pb-2">
                   <h3
-                    className="font-serif text-2xl text-white group-hover:text-accent transition-colors cursor-pointer"
+                    className="font-display text-2xl text-white group-hover:text-accent transition-colors cursor-pointer uppercase"
                     onClick={() => setSelectedRelease(release)}
                   >
                     {release.title}
@@ -209,7 +209,7 @@ export default function Releases() {
               {/* Header */}
               <div className="flex items-center justify-between p-4 border-b border-white/10">
                 <div>
-                  <h3 className="font-serif text-xl text-white">{selectedRelease.title}</h3>
+                  <h3 className="font-display text-xl text-white uppercase">{selectedRelease.title}</h3>
                   <p className="font-mono text-sm text-muted-foreground">{selectedRelease.year}</p>
                 </div>
                 <Button 

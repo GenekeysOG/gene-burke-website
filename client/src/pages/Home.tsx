@@ -34,11 +34,14 @@ export default function Home() {
     <div className="relative min-h-screen w-full overflow-hidden bg-background text-foreground">
       {/* Hero Background Image */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-black/30 z-10" /> {/* Subtle overlay for text readability */}
+        {/* Overlays for text readability: an overall dim, plus darker scrims behind the title (top) and buttons (bottom) */}
+        <div className="absolute inset-0 z-10 bg-black/25" />
+        <div className="absolute inset-x-0 top-0 z-10 h-1/2 bg-gradient-to-b from-black/85 via-black/50 to-transparent md:h-full md:bg-gradient-to-br md:from-black/85 md:from-0% md:via-black/30 md:via-30% md:to-transparent md:to-55%" />
+        <div className="absolute inset-x-0 bottom-0 z-10 h-2/5 bg-gradient-to-t from-black/80 to-transparent" />
         <img 
-          src={assetUrl("/images/gene-burke-hero.png")} 
-          alt="Gene Burke performing" 
-          className="h-full w-full object-cover object-center"
+          src={assetUrl("/images/gene-burke-hero-stage.jpg")} 
+          alt="Gene Burke performing on stage at a Yamaha keyboard" 
+          className="h-full w-full object-cover object-[46%_50%] md:object-[50%_55%]"
         />
       </div>
 
@@ -50,12 +53,12 @@ export default function Home() {
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="mt-8 text-center md:mt-0 md:text-left"
+          className="mt-14 text-center md:mt-0 md:text-left"
         >
-          <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl font-light tracking-tight text-white">
-            Gene <span className="text-accent italic">Burke</span>
+          <h1 className="font-display text-6xl md:text-8xl lg:text-9xl uppercase leading-[0.9] tracking-normal text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.6)]">
+            Gene <span className="text-[#E07A3F]">Burke</span>
           </h1>
-          <h2 className="mt-2 font-mono text-sm md:text-base tracking-widest uppercase text-white/80 mix-blend-difference md:pl-[10px]">
+          <h2 className="mt-3 font-mono text-sm md:text-base font-bold tracking-widest uppercase text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.8)] md:pl-[4px]">
             <span className="block md:inline">Gospel & Jazz Musician</span>
             <span className="hidden md:inline">,</span>
             <br className="hidden md:block" />
@@ -65,7 +68,7 @@ export default function Home() {
 
         {/* Center/Bottom Section - CTA and Socials */}
         {/* Mobile: centered in middle, Desktop: bottom left/right split */}
-        <div className="flex flex-1 flex-col items-center justify-center gap-6 md:flex-none md:flex-row md:items-end md:justify-between md:gap-12">
+        <div className="flex flex-1 flex-col items-center justify-end gap-6 pb-16 md:pb-0 md:flex-none md:flex-row md:items-end md:justify-between md:gap-12">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -132,8 +135,8 @@ export default function Home() {
       <Dialog open={isBookModalOpen} onOpenChange={setIsBookModalOpen}>
         <DialogContent className="bg-[#fdfbf7] border border-[#1a1a1a]/10 text-[#1a1a1a] max-w-md">
           <DialogHeader className="text-center space-y-2">
-            <DialogTitle className="font-serif text-3xl font-light text-[#1a1a1a]">
-              Book <span className="text-[#BB5A25] italic">Gene</span>
+            <DialogTitle className="font-display font-normal text-3xl text-[#1a1a1a] uppercase">
+              Book <span className="text-[#BB5A25]">Gene</span>
             </DialogTitle>
             <p className="font-mono text-xs uppercase tracking-widest text-[#1a1a1a]/60">
               Click the option that best fits what you're looking for.

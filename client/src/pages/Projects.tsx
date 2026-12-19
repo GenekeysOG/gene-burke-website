@@ -11,9 +11,9 @@ export default function Projects() {
         <motion.h1 
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="font-serif text-5xl md:text-7xl font-light tracking-tight text-white mb-16 md:mb-24"
+          className="font-display text-5xl md:text-7xl text-white mb-16 md:mb-24 uppercase"
         >
-          Collaborative <span className="text-accent italic">Spaces</span>
+          Collaborative <span className="text-accent">Spaces</span>
         </motion.h1>
 
         <div className="space-y-16">
@@ -35,7 +35,7 @@ export default function Projects() {
                     />
                   </div>
                 </div>
-                <h2 className="font-serif text-3xl text-white group-hover:text-accent transition-colors">CLEAR Project</h2>
+                <h2 className="font-display text-3xl text-white group-hover:text-accent transition-colors uppercase">CLEAR Project</h2>
                 <span className="block mt-2 font-mono text-sm text-muted-foreground">Villanova University</span>
               </div>
               
@@ -81,7 +81,7 @@ export default function Projects() {
                     />
                   </div>
                 </div>
-                <h2 className="font-serif text-3xl text-white group-hover:text-accent transition-colors">Look Up Radio</h2>
+                <h2 className="font-display text-3xl text-white group-hover:text-accent transition-colors uppercase">Look Up Radio</h2>
                 <span className="block mt-2 font-mono text-sm text-muted-foreground">Co-Founder</span>
               </div>
               
@@ -117,7 +117,7 @@ export default function Projects() {
                     />
                   </div>
                 </div>
-                <h2 className="font-serif text-3xl text-white group-hover:text-accent transition-colors">Master Key Music Group</h2>
+                <h2 className="font-display text-3xl text-white group-hover:text-accent transition-colors uppercase">Master Key Music Group</h2>
                 <span className="block mt-2 font-mono text-sm text-muted-foreground">Owner</span>
               </div>
               

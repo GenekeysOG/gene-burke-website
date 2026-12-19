@@ -31,8 +31,8 @@ export default function Bio() {
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
             className="lg:col-span-7 order-2 lg:order-1 space-y-8"
           >
-            <h1 className="font-serif text-5xl md:text-7xl font-light tracking-tight text-white mb-12">
-              Harmony in <span className="text-accent italic">Spirit</span>
+            <h1 className="font-display text-5xl md:text-7xl text-white mb-12 uppercase">
+              Harmony in <span className="text-accent">Spirit</span>
             </h1>
 
             <div className="space-y-6 font-sans text-lg md:text-xl font-light leading-relaxed text-muted-foreground">

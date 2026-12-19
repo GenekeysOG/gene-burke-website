@@ -64,8 +64,8 @@ export default function ClearProject() {
 
       {/* Hero Section */}
       <header className="container pb-16">
-        <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-light tracking-tight mb-6">
-          The <span className="italic text-accent">CLEAR</span> Project
+        <h1 className="text-4xl md:text-5xl lg:text-6xl font-display mb-6 uppercase">
+          The <span className="text-accent">CLEAR</span> Project
         </h1>
         <p className="text-lg md:text-xl text-muted-foreground max-w-3xl font-light">
           Children's Liturgy, Ecology, and Renewal — A Lilly Endowment–Funded Collaboration with Villanova University
@@ -86,7 +86,7 @@ export default function ClearProject() {
       {/* Overview */}
       <section className="container pb-16">
         <div className="max-w-3xl">
-          <h2 className="text-2xl md:text-3xl font-serif font-light mb-8">Overview</h2>
+          <h2 className="text-2xl md:text-3xl font-display mb-8 uppercase">Overview</h2>
           <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
             <p>
               The CLEAR Project (Children's Liturgy, Ecology, and Renewal) was a two-year, Lilly Endowment–funded initiative hosted by Villanova University that brought together composers, theologians, educators, and church musicians to re-imagine congregational song centered on creation, ecology, and intergenerational worship.
@@ -125,7 +125,7 @@ export default function ClearProject() {
       <section className="container pb-16">
         <div className="max-w-3xl">
           <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl md:text-3xl font-serif font-light">Songs Written for CLEAR</h2>
+            <h2 className="text-2xl md:text-3xl font-display uppercase">Songs Written for CLEAR</h2>
             <Link 
               href={pathFor("/releases")}
               className="text-sm font-mono text-accent hover:underline inline-flex items-center gap-1"
@@ -141,7 +141,7 @@ export default function ClearProject() {
               <div key={index} className="border-l-2 border-accent/30 pl-6 py-2">
                 <div className="flex items-baseline gap-3 mb-2">
                   <span className="text-sm font-mono text-accent">{String(index + 1).padStart(2, '0')}</span>
-                  <h3 className="text-xl font-serif">{song.title}</h3>
+                  <h3 className="text-xl font-display uppercase">{song.title}</h3>
                   <span className="text-sm text-muted-foreground">({song.year})</span>
                 </div>
                 <p className="text-sm text-muted-foreground leading-relaxed pl-8">
@@ -167,7 +167,7 @@ export default function ClearProject() {
       {/* Reflections */}
       <section className="container pb-16">
         <div className="max-w-3xl">
-          <h2 className="text-2xl md:text-3xl font-serif font-light mb-8">Reflections from the Process</h2>
+          <h2 className="text-2xl md:text-3xl font-display mb-8 uppercase">Reflections from the Process</h2>
           
           <div className="space-y-12">
             <div>
@@ -208,7 +208,7 @@ export default function ClearProject() {
       {/* Acknowledgments */}
       <section className="container pb-16">
         <div className="max-w-3xl">
-          <h2 className="text-2xl md:text-3xl font-serif font-light mb-8">The People Who Made It Possible</h2>
+          <h2 className="text-2xl md:text-3xl font-display mb-8 uppercase">The People Who Made It Possible</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {acknowledgments.map((person, index) => (
               <div key={index} className="border-l border-border/30 pl-4">
