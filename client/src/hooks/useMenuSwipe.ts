@@ -3,15 +3,21 @@ import { useEffect } from "react";
 // Phones only: narrow screens, plus phones held sideways (wide but short)
 const PHONE_QUERY =
   "(max-width: 767px), (pointer: coarse) and (max-height: 500px)";
-const MIN_DISTANCE = 60; // px the finger must travel left
+const MIN_DISTANCE = 60; // px the finger must travel sideways
 const MAX_DURATION = 600; // ms, so slow drags don't count
 
-// Places where a sideways drag already means something else
+// While the menu is closed, places where a sideways drag means something else
 const IGNORED_TARGETS =
   "[role='dialog'], input, textarea, select, [contenteditable='true']";
 
-/** Calls onSwipeLeft when a phone user swipes left. Pass a stable callback. */
-export function useSwipeLeft(onSwipeLeft: () => void) {
+/**
+ * On phones, swiping left opens the menu and swiping right closes it.
+ * Pass a stable setIsOpen (a useState setter is fine).
+ */
+export function useMenuSwipe(
+  isOpen: boolean,
+  setIsOpen: (open: boolean) => void
+) {
   useEffect(() => {
     let start: { x: number; y: number; time: number } | null = null;
 
@@ -22,7 +28,8 @@ export function useSwipeLeft(onSwipeLeft: () => void) {
         e.touches.length !== 1 ||
         !window.matchMedia(PHONE_QUERY).matches ||
         (window.visualViewport?.scale ?? 1) > 1.01 || // panning a zoomed page
-        target?.closest?.(IGNORED_TARGETS)
+        // The open menu is itself a dialog, so only filter while it is closed
+        (!isOpen && target?.closest?.(IGNORED_TARGETS))
       ) {
         return;
       }
@@ -33,17 +40,18 @@ export function useSwipeLeft(onSwipeLeft: () => void) {
     const onTouchEnd = (e: TouchEvent) => {
       if (!start) return;
       const { clientX, clientY } = e.changedTouches[0];
-      const left = start.x - clientX;
+      const moved = clientX - start.x;
+      const distance = isOpen ? moved : -moved; // right closes, left opens
       const vertical = Math.abs(clientY - start.y);
       const duration = Date.now() - start.time;
       start = null;
-      // Must be clearly sideways so normal scrolling never opens the menu
+      // Must be clearly sideways so normal scrolling never triggers it
       if (
-        left >= MIN_DISTANCE &&
-        left > vertical * 2 &&
+        distance >= MIN_DISTANCE &&
+        distance > vertical * 2 &&
         duration <= MAX_DURATION
       ) {
-        onSwipeLeft();
+        setIsOpen(!isOpen);
       }
     };
 
@@ -61,5 +69,5 @@ export function useSwipeLeft(onSwipeLeft: () => void) {
       document.removeEventListener("touchend", onTouchEnd);
       document.removeEventListener("touchcancel", onTouchCancel);
     };
-  }, [onSwipeLeft]);
+  }, [isOpen, setIsOpen]);
 }
