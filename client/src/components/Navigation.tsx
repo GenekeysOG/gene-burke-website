@@ -1,8 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { pathFor } from "@/lib/basePath";
+import { useSwipeLeft } from "@/hooks/useSwipeLeft";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 
@@ -19,6 +20,9 @@ export default function Navigation() {
   useEffect(() => {
     setIsOpen(false);
   }, [location]);
+
+  // Swiping left on a phone opens the menu
+  useSwipeLeft(useCallback(() => setIsOpen(true), []));
 
   const navItems = [
     { name: "Home", path: "/" },
