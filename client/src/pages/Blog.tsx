@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
@@ -7,14 +6,6 @@ import { pathFor } from "@/lib/basePath";
 import { keepTogether, posts } from "@/lib/blog";
 
 export default function Blog() {
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = "Blog | Gene Burke";
-    return () => {
-      document.title = previousTitle;
-    };
-  }, []);
-
   return (
     <div className="min-h-screen w-full bg-background text-foreground pt-24 pb-24 px-6 md:px-12">
       <div className="container mx-auto max-w-5xl">

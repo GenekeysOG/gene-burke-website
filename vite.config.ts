@@ -6,16 +6,19 @@ import path from "path";
 import { defineConfig, type Plugin } from "vite";
 import { vitePluginManusRuntime } from "vite-plugin-manus-runtime";
 import { parsePost } from "./shared/blog";
+import { pages } from "./shared/pages";
 
 
-const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), blogPages()];
+const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), staticPages()];
 
 /**
- * After a build, writes an HTML page for the blog and each published post, so
- * shared links show that post's own title and summary. The page contents still
- * come from the app.
+ * GitHub Pages only finds addresses that have a file behind them, and answers
+ * "404 not found" for the rest even though the app then shows the right page.
+ * So after a build, this writes an HTML file for every page and published post
+ * (with its own title and link preview), plus a sitemap for search engines.
  */
-function blogPages(): Plugin {
+function staticPages(): Plugin {
+  const site = "https://geneburke.com";
   const postsDir = path.resolve(import.meta.dirname, "client/src/content/blog");
   const escape = (text: string) =>
     text
@@ -26,22 +29,46 @@ function blogPages(): Plugin {
   let outDir = "";
 
   return {
-    name: "blog-pages",
+    name: "static-pages",
     apply: "build",
     configResolved(config) {
       outDir = config.build.outDir;
     },
     closeBundle() {
       const template = fs.readFileSync(path.join(outDir, "index.html"), "utf8");
-      const write = (
-        file: string,
-        page: { url: string; title: string; description: string; type: string }
-      ) => {
-        const set = (html: string, attr: string, value: string) =>
-          html.replace(
-            new RegExp(`(<meta ${attr} content=")[^"]*`),
-            (_, start) => start + escape(value)
-          );
+
+      const posts = fs
+        .readdirSync(postsDir)
+        .filter(file => file.endsWith(".md") && !file.startsWith("_"))
+        .map(file =>
+          parsePost(
+            file.replace(/\.md$/, ""),
+            fs.readFileSync(path.join(postsDir, file), "utf8")
+          )
+        )
+        .filter(post => !post.draft)
+        .map(post => ({
+          path: `/blog/${post.slug}`,
+          title: `${post.title} | Gene Burke`,
+          description:
+            post.summary || "Writings, articles, and devotions by Gene Burke.",
+          type: "article",
+        }));
+      const all = [
+        ...pages.map(page => ({ ...page, type: "website" })),
+        ...posts,
+      ];
+
+      const urls = [`${site}/`];
+      for (const page of all) {
+        // A page with others beneath it (/projects) has to be a folder, which
+        // GitHub Pages serves with a slash on the end
+        const isFolder =
+          page.path === "/blog" ||
+          all.some(other => other.path.startsWith(`${page.path}/`));
+        const url = site + page.path + (isFolder ? "/" : "");
+        urls.push(url);
+
         let html = template.replace(
           /<title>[^<]*<\/title>/,
           () => `<title>${escape(page.title)}</title>`
@@ -49,43 +76,39 @@ function blogPages(): Plugin {
         for (const [attr, value] of [
           ['name="description"', page.description],
           ['property="og:type"', page.type],
-          ['property="og:url"', page.url],
+          ['property="og:url"', url],
           ['property="og:title"', page.title],
           ['property="og:description"', page.description],
-          ['name="twitter:url"', page.url],
+          ['name="twitter:url"', url],
           ['name="twitter:title"', page.title],
           ['name="twitter:description"', page.description],
         ]) {
-          html = set(html, attr, value);
+          html = html.replace(
+            new RegExp(`(<meta ${attr} content=")[^"]*`),
+            (_, start) => start + escape(value)
+          );
         }
-        fs.mkdirSync(path.join(outDir, "blog"), { recursive: true });
-        fs.writeFileSync(path.join(outDir, "blog", file), html);
-      };
 
-      const site = "https://geneburke.com";
-      const blogDescription =
-        "Writings, articles, and devotions by Gene Burke.";
-      write("index.html", {
-        url: `${site}/blog/`,
-        title: "Blog | Gene Burke",
-        description: blogDescription,
-        type: "website",
-      });
-      for (const file of fs.readdirSync(postsDir)) {
-        if (!file.endsWith(".md") || file.startsWith("_")) continue;
-        const slug = file.replace(/\.md$/, "");
-        const post = parsePost(
-          slug,
-          fs.readFileSync(path.join(postsDir, file), "utf8")
+        const file = path.join(
+          outDir,
+          page.path + (isFolder ? "/index.html" : ".html")
         );
-        if (post.draft) continue;
-        write(`${slug}.html`, {
-          url: `${site}/blog/${slug}`,
-          title: `${post.title} | Gene Burke`,
-          description: post.summary || blogDescription,
-          type: "article",
-        });
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        fs.writeFileSync(file, html);
       }
+
+      fs.writeFileSync(
+        path.join(outDir, "sitemap.xml"),
+        `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(url => `  <url><loc>${escape(url)}</loc></url>`).join("\n")}
+</urlset>
+`
+      );
+      fs.writeFileSync(
+        path.join(outDir, "robots.txt"),
+        `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`
+      );
     },
   };
 }

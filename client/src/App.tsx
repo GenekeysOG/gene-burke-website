@@ -16,6 +16,7 @@ import ClearProject from "./pages/ClearProject";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
+import PageTitle from "./components/PageTitle";
 import AnalyticsTracker from "./components/AnalyticsTracker";
 import { basePath } from "@/lib/basePath";
 
@@ -50,6 +51,8 @@ function App() {
           <ScrollToTop />
           <Navigation />
           <Router base={basePath}>
+            {/* Before AnalyticsTracker, which reports the title */}
+            <PageTitle />
             <AnalyticsTracker />
             <AppRouter />
           </Router>
