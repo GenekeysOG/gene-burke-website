@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { pathFor } from "@/lib/basePath";
 import { useMenuSwipe } from "@/hooks/useMenuSwipe";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
+import { Sheet, SheetClose, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -76,7 +76,7 @@ export default function Navigation() {
               </Button>
             )}
           </SheetTrigger>
-          <SheetContent side="right" className="w-full sm:w-[400px] bg-background border-l border-border/10 p-0">
+          <SheetContent side="right" showCloseButton={false} className="w-full sm:w-[400px] bg-background border-l border-border/10 p-0">
             <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
             <div className="flex flex-col h-full justify-center p-12">
               <ul className="space-y-8">
@@ -104,6 +104,30 @@ export default function Navigation() {
                 </div>
               </div>
             </div>
+            {/* Sits exactly where the hamburger is on each page, so keep the sizes and offsets in step with it */}
+            <SheetClose asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className={cn(
+                  // The margin makes up for the desktop scrollbar, which is hidden while the menu is open
+                  "absolute mr-[var(--removed-body-scroll-bar-size,0px)] rounded-none text-foreground hover:bg-transparent hover:text-accent",
+                  isHomePage
+                    ? "top-4 right-4 h-14 w-16 md:top-10 md:right-10 md:h-16 md:w-18"
+                    : "top-4 right-6 size-12 sm:right-8 lg:right-16"
+                )}
+              >
+                {/* The X glyph is narrower than the hamburger, so nudge it to share the same right edge */}
+                <X
+                  className={cn(
+                    "translate-x-[8.33%]",
+                    isHomePage ? "size-10 stroke-[2] md:size-12" : "size-8 stroke-[1.5]"
+                  )}
+                  aria-hidden="true"
+                />
+                <span className="sr-only">Close menu</span>
+              </Button>
+            </SheetClose>
           </SheetContent>
         </Sheet>
       </div>
