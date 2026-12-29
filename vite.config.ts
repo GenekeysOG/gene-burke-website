@@ -6,10 +6,11 @@ import path from "path";
 import { defineConfig, type Plugin } from "vite";
 import { vitePluginManusRuntime } from "vite-plugin-manus-runtime";
 import { parsePost } from "./shared/blog";
+import { fetchCalendar } from "./shared/calendar";
 import { pages } from "./shared/pages";
 
 
-const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), staticPages()];
+const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), staticPages(), schedule()];
 
 /**
  * GitHub Pages only finds addresses that have a file behind them, and answers
@@ -109,6 +110,33 @@ ${urls.map(url => `  <url><loc>${escape(url)}</loc></url>`).join("\n")}
         path.join(outDir, "robots.txt"),
         `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`
       );
+    },
+  };
+}
+
+/**
+ * Saves the upcoming dates from Gene's public Google Calendar as schedule.json
+ * for the Schedule page. The deploy workflow rebuilds hourly to pick up
+ * changes. If Google can't be reached the build fails, which leaves the
+ * current site, and its last good schedule, in place.
+ */
+function schedule(): Plugin {
+  return {
+    name: "schedule",
+    configureServer(server) {
+      server.middlewares.use("/schedule.json", (_req, res, next) => {
+        fetchCalendar().then(events => {
+          res.setHeader("Content-Type", "application/json");
+          res.end(JSON.stringify(events));
+        }, next);
+      });
+    },
+    async generateBundle() {
+      this.emitFile({
+        type: "asset",
+        fileName: "schedule.json",
+        source: JSON.stringify(await fetchCalendar()),
+      });
     },
   };
 }

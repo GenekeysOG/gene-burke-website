@@ -37,6 +37,12 @@ export const pages: SitePage[] = [
       "The story of Look Up Radio, a Stellar Award-nominated internet radio station and digital sanctuary for Christian listeners.",
   },
   {
+    path: "/schedule",
+    title: "Schedule | Gene Burke",
+    description:
+      "Upcoming dates and locations where Gene Burke will be serving in ministry.",
+  },
+  {
     path: "/blog",
     title: "Blog | Gene Burke",
     description: "Writings, articles, and devotions by Gene Burke.",

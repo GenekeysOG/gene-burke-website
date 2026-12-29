@@ -8,6 +8,7 @@ import Home from "./pages/Home";
 import Bio from "./pages/Bio";
 import Releases from "./pages/Releases";
 import Projects from "./pages/Projects";
+import Schedule from "./pages/Schedule";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import Contact from "./pages/Contact";
@@ -28,6 +29,7 @@ function AppRouter() {
       <Route path={"/bio"} component={Bio} />
       <Route path={"/releases"} component={Releases} />
       <Route path={"/projects"} component={Projects} />
+      <Route path={"/schedule"} component={Schedule} />
       <Route path={"/blog"} component={Blog} />
       <Route path={"/blog/:slug"} component={BlogPost} />
       <Route path={"/contact"} component={Contact} />

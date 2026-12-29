@@ -29,6 +29,7 @@ export default function Navigation() {
     { name: "Bio", path: "/bio" },
     { name: "Releases", path: "/releases" },
     { name: "Projects", path: "/projects" },
+    { name: "Schedule", path: "/schedule" },
     { name: "Blog", path: "/blog" },
     { name: "Contact", path: "/contact" },
   ];
@@ -82,7 +83,7 @@ export default function Navigation() {
             {/* Scrolls if the screen is too short; m-auto centers it otherwise */}
             <div className="flex h-full overflow-y-auto px-12 py-8 md:py-12">
               <div className="my-auto">
-                <ul className="space-y-6 md:space-y-8">
+                <ul className="space-y-4 md:space-y-8">
                   {navItems.map((item) => (
                     <li key={item.path}>
                       <Link 
