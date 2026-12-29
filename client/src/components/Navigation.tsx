@@ -29,6 +29,7 @@ export default function Navigation() {
     { name: "Bio", path: "/bio" },
     { name: "Releases", path: "/releases" },
     { name: "Projects", path: "/projects" },
+    { name: "Blog", path: "/blog" },
     { name: "Contact", path: "/contact" },
   ];
 
@@ -78,29 +79,32 @@ export default function Navigation() {
           </SheetTrigger>
           <SheetContent side="right" showCloseButton={false} className="w-full sm:w-[400px] bg-background border-l border-border/10 p-0">
             <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
-            <div className="flex flex-col h-full justify-center p-12">
-              <ul className="space-y-8">
-                {navItems.map((item) => (
-                  <li key={item.path}>
-                    <Link 
-                      href={pathFor(item.path)}
-                      className={cn(
-                        "block text-4xl md:text-5xl font-display transition-colors hover:text-accent uppercase",
-                        location === item.path ? "text-accent" : "text-foreground"
-                      )}
-                    >
-                      {item.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+            {/* Scrolls if the screen is too short; m-auto centers it otherwise */}
+            <div className="flex h-full overflow-y-auto px-12 py-8 md:py-12">
+              <div className="my-auto">
+                <ul className="space-y-6 md:space-y-8">
+                  {navItems.map((item) => (
+                    <li key={item.path}>
+                      <Link 
+                        href={pathFor(item.path)}
+                        className={cn(
+                          "block text-4xl md:text-5xl font-display transition-colors hover:text-accent uppercase",
+                          location === item.path || location === `${item.path}/` ? "text-accent" : "text-foreground"
+                        )}
+                      >
+                        {item.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               
-              <div className="mt-20 space-y-4">
-                <p className="text-sm font-mono text-muted-foreground uppercase tracking-widest">Connect</p>
-                <div className="flex gap-6">
-                  <a href="https://www.instagram.com/genejburke" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-accent transition-colors">Instagram</a>
-                  <a href="https://www.linkedin.com/in/genekeysburke/" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-accent transition-colors">LinkedIn</a>
-                  <a href="https://www.youtube.com/@genejburke" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-accent transition-colors">YouTube</a>
+                <div className="mt-12 md:mt-20 space-y-4">
+                  <p className="text-sm font-mono text-muted-foreground uppercase tracking-widest">Connect</p>
+                  <div className="flex gap-6">
+                    <a href="https://www.instagram.com/genejburke" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-accent transition-colors">Instagram</a>
+                    <a href="https://www.linkedin.com/in/genekeysburke/" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-accent transition-colors">LinkedIn</a>
+                    <a href="https://www.youtube.com/@genejburke" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-accent transition-colors">YouTube</a>
+                  </div>
                 </div>
               </div>
             </div>
