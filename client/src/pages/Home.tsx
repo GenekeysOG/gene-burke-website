@@ -37,7 +37,8 @@ export default function Home() {
   };
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden bg-background text-foreground">
+    // svh (not vh/screen) so the page fits the visible area on phones while the browser toolbars are showing
+    <div className="relative min-h-svh w-full overflow-hidden bg-background text-foreground">
       {/* The Book dialog wraps the page so its trigger (the Book button) can live in the hero.
           Using DialogTrigger gives aria-haspopup/aria-expanded and returns focus to Book on close. */}
       <Dialog open={isBookModalOpen} onOpenChange={setIsBookModalOpen}>
@@ -50,12 +51,13 @@ export default function Home() {
         <img 
           src={assetUrl("/images/gene-burke-hero-stage.jpg")} 
           alt="Gene Burke performing on stage at a Yamaha keyboard" 
-          className="h-full w-full object-cover object-[46%_50%] md:object-[50%_55%]"
+          // Mobile: taller than the hero and pulled up, so Gene's face stays clear of the buttons
+          className="absolute inset-x-0 -top-[15%] h-[115%] w-full object-cover object-[46%_50%] md:top-0 md:h-full md:object-[50%_55%]"
         />
       </div>
 
       {/* Content Layer */}
-      <div className="relative z-20 flex min-h-screen flex-col justify-between p-6 md:p-12">
+      <div className="relative z-20 flex min-h-svh flex-col justify-between p-6 md:p-12">
         {/* Top Section - Identity */}
         {/* Mobile: centered at top, Desktop: left-aligned */}
         <motion.div 
@@ -82,7 +84,7 @@ export default function Home() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="flex flex-col items-center gap-4 md:flex-row md:items-start"
+            className="grid grid-cols-2 gap-3 md:flex md:items-start md:gap-4"
           >
             <DialogTrigger asChild>
               <Button 
@@ -94,7 +96,7 @@ export default function Home() {
             </DialogTrigger>
             {/* A single link styled as a button (not a <button> nested in an <a>) */}
             <Button asChild size="lg" className={cn(ctaBase, "border-white/60 bg-[#1a1a1a]/70 backdrop-blur-sm hover:bg-white hover:text-black hover:border-white")}>
-              <Link href={pathFor("/releases")}>Listen Now</Link>
+              <Link href={pathFor("/releases")}>Listen</Link>
             </Button>
           </motion.div>
 
