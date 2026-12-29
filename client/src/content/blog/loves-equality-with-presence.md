@@ -1,5 +1,5 @@
 ---
-title: Loves Equality with Presence
+title: Love’s Equality with Presence
 date: 2023-10-05
 category: Devotion
 summary: If G-d is love, and we are made by love, then being present with one another may itself be an act of love.
@@ -18,3 +18,10 @@ All of us are G-d’s children; all of us in this very room, in this virtual set
 1 John 4:16 uses the word “is” to equate G-d with love. This, to me, is what makes this concept so intriguing. **If** G-d is love, **and** we are made by love, **then** whether we are apart from one another or in community with each other, **we experience G-d’s ever-presence**. It’s why creation groans when we’re out of alignment. It’s why the angels celebrate when we run back. It’s why G-d is in the midst when 2 or 3 are gathered.
 
 The act of presence with one another may be in fact an act of love. And if we learn anything from 1 John 4:16, we might be able to equate this act of love as an action of G-d.
+
+## Reflection Questions
+
+1. Reflect on a time when someone expressed their love by simply being present with you. What did their presence give you that words could not?
+2. When have you noticed G-d's presence? When have you noticed His silence? What was each like for you?
+3. If love is oneness with G-d, how can our presence with others extend that oneness to our family and community?
+4. Who needs your presence this week, more than your help or your advice?
