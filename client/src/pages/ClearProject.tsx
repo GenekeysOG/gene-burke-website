@@ -1,5 +1,4 @@
 import { Link } from "wouter";
-import Navigation from "@/components/Navigation";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { assetUrl } from "@/lib/utils";
 import { pathFor } from "@/lib/basePath";
@@ -49,7 +48,6 @@ export default function ClearProject() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Navigation />
       
       {/* Back Link */}
       <div className="container pt-24 pb-4">
