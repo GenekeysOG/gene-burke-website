@@ -13,15 +13,51 @@ export default function Projects() {
           animate={{ opacity: 1, y: 0 }}
           className="font-display text-5xl md:text-7xl text-white mb-16 md:mb-24 uppercase"
         >
-          Collaborative <span className="text-accent">Spaces</span>
+          Projects
         </motion.h1>
 
         <div className="space-y-16">
-          {/* CLEAR Project */}
+          {/* Master Key Music Group */}
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
+            className="group relative border-t border-white/10 pt-12 hover:border-accent/50 transition-colors"
+          >
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+              <div className="md:col-span-4">
+                <div className="mb-6">
+                  <div className="w-24 h-24 md:w-32 md:h-32 rounded-lg overflow-hidden bg-white/5 p-2 flex items-center justify-center">
+                    <img 
+                      src={assetUrl("/images/master-key-logo.png")} 
+                      alt="Master Key Music Group Logo" 
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                </div>
+                <h2 className="font-display text-3xl text-white group-hover:text-accent transition-colors uppercase">Master Key Music Group</h2>
+                <span className="block mt-2 font-mono text-sm text-muted-foreground">Owner</span>
+              </div>
+              
+              <div className="md:col-span-8 space-y-6">
+                <p className="font-sans text-lg md:text-xl font-light leading-relaxed text-muted-foreground">
+                  Supporting the creative work of songwriters through production, recording, and administrative guidance. Helping artists bring their music into the world with integrity and excellence.
+                </p>
+                
+                <Link href={pathFor("/contact")}>
+                  <span className="inline-flex items-center gap-2 font-mono text-sm uppercase tracking-widest text-white hover:text-accent transition-colors cursor-pointer">
+                    Inquire About Services <ArrowRight className="h-4 w-4" />
+                  </span>
+                </Link>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* CLEAR Project */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
             className="group relative border-t border-white/10 pt-12 hover:border-accent/50 transition-colors"
           >
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
@@ -67,7 +103,7 @@ export default function Projects() {
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
             className="group relative border-t border-white/10 pt-12 hover:border-accent/50 transition-colors"
           >
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
@@ -93,42 +129,6 @@ export default function Projects() {
                 <Link href={pathFor("/projects/look-up-radio")}>
                   <span className="inline-flex items-center gap-2 font-mono text-sm uppercase tracking-widest text-white hover:text-accent transition-colors cursor-pointer">
                     Read the Full Story <ArrowRight className="h-4 w-4" />
-                  </span>
-                </Link>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Master Key Music Group */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="group relative border-t border-white/10 pt-12 hover:border-accent/50 transition-colors"
-          >
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-              <div className="md:col-span-4">
-                <div className="mb-6">
-                  <div className="w-24 h-24 md:w-32 md:h-32 rounded-lg overflow-hidden bg-white/5 p-2 flex items-center justify-center">
-                    <img 
-                      src={assetUrl("/images/master-key-logo.png")} 
-                      alt="Master Key Music Group Logo" 
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                </div>
-                <h2 className="font-display text-3xl text-white group-hover:text-accent transition-colors uppercase">Master Key Music Group</h2>
-                <span className="block mt-2 font-mono text-sm text-muted-foreground">Owner</span>
-              </div>
-              
-              <div className="md:col-span-8 space-y-6">
-                <p className="font-sans text-lg md:text-xl font-light leading-relaxed text-muted-foreground">
-                  Supporting the creative work of songwriters through production, recording, and administrative guidance. Helping artists bring their music into the world with integrity and excellence.
-                </p>
-                
-                <Link href={pathFor("/contact")}>
-                  <span className="inline-flex items-center gap-2 font-mono text-sm uppercase tracking-widest text-white hover:text-accent transition-colors cursor-pointer">
-                    Inquire About Services <ArrowRight className="h-4 w-4" />
                   </span>
                 </Link>
               </div>
